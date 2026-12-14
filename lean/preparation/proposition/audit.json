@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首项也必须严格大于一。严格单调排除相邻项相等。发散条件保障有限实截点下的生成元只有有限多项。",
+      "clause": "real-generators",
+      "conclusion": "三条约束都位于蕴含的前件。固定一个序列并满足这些约束后，仍须满足计数的渐近条件才会推出素数列结论。",
+      "definitions": "StrictMono 表示 i<j 蕴含 a i<a j。两端的 atTop 分别用于自然数下标趋大和实数项值趋向正无穷。",
+      "dependencies": "Mathlib 提供 StrictMono 和 Filter.Tendsto。发散条件的来源是原文对整个乘积集的递增枚举，界下局部有限性由单调、正下界及发散推出。",
+      "hypotheses": "原文的一号起点重编号为零。严格递增时首项大于一推出每项大于一。若生成元有上界，界内已经积累无限多个不同生成元，而首项的某次幂超过该界，整个乘积集就无法用严格递增的自然数序列枚举。",
+      "nonvacuity": "把每个自然数下标加二再视作实数，即得首项为二、严格递增且发散的具体序列。",
+      "quantifiers": "最外层量化所有自然数到实数的函数。项值大于一的量词覆盖每个自然数，严格递增比较任意一对有序下标，发散要求序列最终越过任意实数界。",
+      "scope_and_credit": "生成元条件来自 Erdős 在 1980 年转述的 Beurling 段落。下一段 Shapiro 的单位间距是式（13）另行提出的条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零指数函数的支撑为空，因此贡献乘法单位元一。单点支撑且指数为一时，乘积等于对应生成元。",
+      "clause": "finite-power-products",
+      "conclusion": "这段定义形成后续计数的取值范围。每个指数函数贡献一个乘积值，取值相同的函数给出同一个范围元素。",
+      "definitions": "Finsupp ℕ ℕ 以零作缺省指数。k.prod 在 k 的支撑上将 a i 的 e 次幂相乘，所以乘积是实数。",
+      "dependencies": "Finsupp.prod 的空乘积和有限支撑语义来自 Mathlib。自然数幂作用于实数底数，无须给无限乘积定义收敛值。",
+      "hypotheses": "指数可以为任意非负整数。原文所列 b 是实数乘积，若在 a₀>1 下把无限非零项也考虑进去，其部分积趋于无穷，仍不会产生额外有限实值。",
+      "nonvacuity": "零函数和任意单点指数函数都可取。取 a₀=2 时，支撑仅在零且指数为二给出乘积四。",
+      "quantifiers": "对每个已经选定的生成元序列，Set.range 扫过所有自然数下标、自然数取值且支撑有限的指数函数。支撑没有预设的固定长度。",
+      "scope_and_credit": "中英文都写明有限支撑和空积。它们把 Erdős 转述中的实数幂积写成可以逐个比较的数学对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 aₙ=n+2 中，生成元四与生成元二的平方都给出四。只要四低于截点，集合计数中的贡献正好为一。",
+      "clause": "distinct-values",
+      "conclusion": "去重规则贯穿后续 ncard 及渐近前件。由相同产物取得多个指数见证时，计数仍只增加一个。",
+      "definitions": "Set.range 的元素是幂积的实数取值。集合外延性把相等值合为一个元素，保留原文严格递增的 b 序列所表示的集合。",
+      "dependencies": "Mathlib 的 Set.range 取像，Set.ncard 对实数子集取基数。去重只依赖实数取值相等。",
+      "hypotheses": "条件允许指数到乘积的映射发生碰撞。全称生成元条件只约束各项大小、单调和发散。",
+      "nonvacuity": "全体从二起的整数组成可行的生成元序列。碰撞实例与空积都实际发生，产生的不同值恰为正整数。",
+      "quantifiers": "每个实数 y 属于 products 当且仅当存在一组有限支撑指数产生 y。计数的元素域是实数 y，存在见证的个数可以大于一。",
+      "scope_and_credit": "1980 年印本以严格递增的 b 列表示乘积值。Formal Conjectures 的注释据此给出反例，其后另列按指数函数计数的变体。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x≤1 时计数为零。对正整数乘积集，x≥1 时 B(x)=ceil(x)−1，例如 x=4 时只计一、二、三。",
+      "clause": "strict-real-cutoff",
+      "conclusion": "该蕴含前件用严格截点的基数。边界值存在于乘积集中时，恰好位于 x 的值只在增大 x 后进入计数。",
+      "definitions": "Lean 的集合表达式写出 y ∈ products 与 y < x 两个条件。ncard 先给自然数基数，再转成实数并减去 x。",
+      "dependencies": "有限性使 ncard 在每个截点都代表实际有限基数。生成元下界和发散共同提供此有限性，无须引用外部证明。",
+      "hypotheses": "当 x>1 时，出现在小于 x 的幂积中的生成元本身必须小于 x，因发散而只有有限多项。任一非零指数 e 满足 a₀ 的 e 次幂小于 x，故每项指数也有统一上界，计数集有限。",
+      "nonvacuity": "正整数乘积集同时提供空切片和非空有限切片。例如截点一的计数为零，截点四的计数为三。",
+      "quantifiers": "计数函数的自变量 x 遍及实数。对一个固定 x，集合只收录同时属于乘积集且严格小于 x 的实数 y。",
+      "scope_and_credit": "严格小于号直接取自 Erdős 1980 年印本式（12）的求和下标。1977 年的含端点计数在截点恰为乘积值时多出一项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对数在较小实数截点的值不影响正无穷处的判断。反例在整数与非整数截点的误差绝对值都不超过一。",
+      "clause": "logarithmic-error",
+      "conclusion": "固定命题在满足此渐近假设时要求逐项恢复普通素数。这里的小 o 控制沿整个实截点尾部成立。",
+      "definitions": "把有限基数视作实数后，IsLittleO atTop 比较 B(x)−x 与 Real.log x。这对应式（12）中误差相对于对数趋于零。",
+      "dependencies": "Mathlib 的 Asymptotics.IsLittleO、实数 atTop 与 Real.log 表示渐近前件。对数发散即可推出任何有界计数误差均满足此前件。",
+      "hypotheses": "渐近前件放在同一 a 所定义的 products 之后。自然对数最终为正且趋于无穷，所以绝对值形式与通常的比值极限一致。",
+      "nonvacuity": "aₙ=n+2 时，对每个 x≥1 有 −1≤B(x)−x<0。这个一致界除以趋于无穷的 log x 后趋于零。",
+      "quantifiers": "对每个已经固定的 a，渐近关系沿实数 x 趋向正无穷求值。任意正误差系数都有一个可依赖 a 和该系数的阈值，其后误差受该系数乘以绝对对数控制。",
+      "scope_and_credit": "对数误差尺度及方向来自 1980 年式（12）。Formal Conjectures 注释的含端点反例经严格截点换算后仍有同一个一致误差界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零号普通素数是二，一号是三。反例在前两个下标相等，第三项的四足以推翻全称结论。",
+      "clause": "prime-rigidity",
+      "conclusion": "wishpool_target_prop 保存猜想的肯定方向，aₙ=n+2 则给出否证方向。该序列在下标二处为四，普通素数序列在下标二处为五。",
+      "definitions": "Nat.nth Nat.Prime n 给出从零开始的递增普通素数列，转成实数后与同下标的 a n 比较。",
+      "dependencies": "Mathlib 的 Nat.Prime 和 Nat.nth 给出自然数素数枚举。外部注释支持数学反例，站内否证仍须针对冻结的 wishpool_target_prop 取得正式回执。",
+      "hypotheses": "严格递增确保原文所说生成元恰为普通素数时，逐项顺序由这个集合唯一确定。这与冻结目标的逐项结论等价。",
+      "nonvacuity": "满足全部前件的 aₙ=n+2 在下标二处失配。普通素数本身在唯一分解下也生成正整数，并满足同一渐近条件。",
+      "quantifiers": "素数结论量化所有自然数下标，包括零。否证整个全称蕴含只需一个满足全部前件的实数序列和一个不相等的下标。",
+      "scope_and_credit": "Beurling 提出恢复普通素数的猜想，Erdős 记载。Formal Conjectures Authors 的反例解决按不同乘积值计数的原问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9e955d60afd2991b432c3a494b7a0f2850f555348ca8c11661ad3fae018963c",
+  "repository": "lean4human/L4H-20261214-055620-2B32-BeurlingDistinctGeneralizedIntegerCounting",
+  "reviewer_operation": "site-review-m8u12RVMrFoGJiTuNZNQa3rEnRUxs2vF36_A7Oq0Vg0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1980 年 Annals of Discrete Mathematics 第 6 卷第 89 至 115 页的固定扫描在印本第 103 页把猜想归给 Beurling，按严格递增的 b₁<b₂<… 列出非负整数幂积的取值集合。式（12）下标清楚写 bᵢ<x，紧接着说生成元是素数。全体乘积若可按此方式递增枚举，每个在集合中出现的值之前只能有有限多个值。若生成元有界，首项的某次幂大于这一界，矛盾。因此明确发散保留原文定义域。反之，发散和首项大于一保证任意有界截点下可用下标与指数均有限，而首项的幂提供无限多值，给出原文所需的递增枚举。零指数给出一，有限支撑描述全部有限实数幂积，零起编号只移位。实数无穷远的渐近前件与所有下标上的结论在冻结 Lean 中同属一个全称蕴含。1980 年原段按猜想提出，随后关于误差最佳的条件性评语没有回答此蕴含，式（13）又另向 Shapiro 归属。1977 年第 68 至 69 页的早期转述用不超过，固定目标依据 1980 年式（12）的严格端点。后续 Formal Conjectures 注释给出 aₙ=n+2，严格计数为 ceil(x)−1，误差有界，a₂=4 已推翻普通素数结论。因而原文及后续引文分别支持原始猜想分类和完整数学反例。",
+  "source_digest": "beec76ccc0903cde2a898c598db2f2c5aac8651af4f5bc6bcb93d0849c2513dd",
+  "target_id": "proposition"
+}

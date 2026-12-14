@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "6b8bd99172d2fac062f042fa4e9e4993aa832330386470b14888cb72eb312e6f",
       "source": {
-        "revision": "5e1b32fdcead2d782ad48fde83e9db4d93daea71",
+        "revision": "71ddef041a5839f3e5b40a5b75bb11b9da1a3a97",
         "path": "README.md",
-        "sha256": "5a3f6cc2c19a8456d6431ba95235ad9b380aa87204cbd80067ca7058c5cabe20",
+        "sha256": "beec76ccc0903cde2a898c598db2f2c5aac8651af4f5bc6bcb93d0849c2513dd",
         "authors": [
           "Arne Beurling"
         ],

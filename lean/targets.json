@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6b8bd99172d2fac062f042fa4e9e4993aa832330386470b14888cb72eb312e6f",
-      "source": {
-        "revision": "71ddef041a5839f3e5b40a5b75bb11b9da1a3a97",
-        "path": "README.md",
-        "sha256": "beec76ccc0903cde2a898c598db2f2c5aac8651af4f5bc6bcb93d0849c2513dd",
-        "authors": [
-          "Arne Beurling"
-        ],
-        "locator": "Paul Erdős, A survey of problems in combinatorial number theory (1980), printed p. 103, equation (12) and surrounding paragraph.",
-        "prior_credit": "Paul Erdős recorded Beurling’s conjecture. The Formal Conjectures Authors documented the counterexample using all integers from two onward. The strict cutoff has a bounded counting error as well."
-      },
       "reading": {
         "en": {
           "statement": "Under these assumptions, must $a_n=p_n$ hold for every $n\\ge 0$, where $(p_n)$ is the increasing sequence of ordinary primes indexed from $p_0=2$?",
@@ -35,7 +23,43 @@
           "title": "Beurling 关于广义整数去重计数的猜想",
           "value": "形式化明确了广义整数的去重规则和严格截点，使计数渐近式能否确定普通素数列成为可证明或否证的命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空积为一，x≤1 的计数为空。x>1 时，发散限制可用下标而首项大于一限制指数。整数截点按严格规则排除端点，零号素数是二。",
+        "correspondence": {
+          "conclusion": "以全称蕴含保存原文的肯定猜想，逐项同从零开始的递增素数列相等。任一满足前件且与素数列在至少一个下标不同的序列给出否证。",
+          "correspondence": "双语中的严格递增、有限指数支撑、空积、等值去重、实数严格截点、对数误差以及素数逐项等式均有冻结 Lean 对应表达式。",
+          "definitions": "实数生成元取自然数下标，有限支撑的自然数指数给出幂积。Lean 用 Finsupp.prod 和 Set.range 定义乘积值域，用严格不等式形成截点下的有限子集。",
+          "hypotheses": "对任意严格递增、首项大于一的实数生成元列，原文要求整个乘积值集能递增枚举。冻结目标将对应的发散条件明示，再要求实数截点趋于正无穷时误差为对数的小 o。",
+          "reviewer": "site-review-m8u12RVMrFoGJiTuNZNQa3rEnRUxs2vF36_A7Oq0Vg0",
+          "scope": "覆盖 1980 年式（12）的完整猜想。1977 年第 68 至 69 页是早期转述，使用含端点措辞。式（13）的单位间距下素数计数及等号问题、Formal Conjectures 的指数重数变体各有独立范围。",
+          "source_statement": "Paul Erdős 的 1980 年期刊印本第 103 页式（12）及上下两句，将 Beurling 的猜想表为严格截点下不同幂积值的渐近式推出生成元为普通素数。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，依赖有限支撑乘积、集合像和基数、序数枚举及标准实数渐近定义。上游反例注释承担文献证据，站内形式化验收依赖固定题仓提交的正式 CI 和同次回执。",
+        "domains": "下标和指数取自然数，生成元、幂积值和截点取实数，截点下有限集合的基数在形成误差时转成实数。外层遍及所有这样的序列。",
+        "evidence": {
+          "audit_sha256": "e94bdab6505eece3129e8482b410f1eae77ab45e0bcd413dd8bf8791ca51e125",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c9e955d60afd2991b432c3a494b7a0f2850f555348ca8c11661ad3fae018963c"
+        },
+        "nonvacuity": "取 aₙ=n+2，所得集合恰为正整数。对 x≥1 的严格计数是 ceil(x)−1，误差绝对值至多一，但 a₂=4 与 p₂=5 不同。",
+        "preparer": "site-publication-71ddef041a5839f3e5b40a5b75bb11b9da1a3a97",
+        "reviewer": "site-review-m8u12RVMrFoGJiTuNZNQa3rEnRUxs2vF36_A7Oq0Vg0",
+        "source_sha256": "beec76ccc0903cde2a898c598db2f2c5aac8651af4f5bc6bcb93d0849c2513dd",
+        "target_digest": "6b8bd99172d2fac062f042fa4e9e4993aa832330386470b14888cb72eb312e6f"
+      },
+      "source": {
+        "authors": [
+          "Arne Beurling"
+        ],
+        "locator": "Paul Erdős, A survey of problems in combinatorial number theory (1980), printed p. 103, equation (12) and surrounding paragraph.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős recorded Beurling’s conjecture. The Formal Conjectures Authors documented the counterexample using all integers from two onward. The strict cutoff has a bounded counting error as well.",
+        "revision": "71ddef041a5839f3e5b40a5b75bb11b9da1a3a97",
+        "sha256": "beec76ccc0903cde2a898c598db2f2c5aac8651af4f5bc6bcb93d0849c2513dd"
+      },
+      "state": "ready",
+      "target_digest": "6b8bd99172d2fac062f042fa4e9e4993aa832330386470b14888cb72eb312e6f"
     }
   }
 }

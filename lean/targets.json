@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-055620-2B32-BeurlingDistinctGeneralizedIntegerCounting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6b8bd99172d2fac062f042fa4e9e4993aa832330386470b14888cb72eb312e6f",
+      "source": {
+        "revision": "5e1b32fdcead2d782ad48fde83e9db4d93daea71",
+        "path": "README.md",
+        "sha256": "5a3f6cc2c19a8456d6431ba95235ad9b380aa87204cbd80067ca7058c5cabe20",
+        "authors": [
+          "Arne Beurling"
+        ],
+        "locator": "Paul Erdős, A survey of problems in combinatorial number theory (1980), printed p. 103, equation (12) and surrounding paragraph.",
+        "prior_credit": "Paul Erdős recorded Beurling’s conjecture. The Formal Conjectures Authors documented the counterexample using all integers from two onward. The strict cutoff has a bounded counting error as well."
+      },
+      "reading": {
+        "en": {
+          "statement": "Under these assumptions, must $a_n=p_n$ hold for every $n\\ge 0$, where $(p_n)$ is the increasing sequence of ordinary primes indexed from $p_0=2$?",
+          "title": "Beurling’s conjecture on counting distinct generalized integers",
+          "value": "The formal statement fixes which generalized integers are counted and makes the claim that their counting function determines the ordinary prime sequence precise enough to prove or refute."
+        },
+        "zh": {
+          "statement": "在这些假设下，是否对每个 $n\\ge 0$ 都有 $a_n=p_n$，其中 $(p_n)$ 是从 $p_0=2$ 开始编号的递增普通素数列？",
+          "title": "Beurling 关于广义整数去重计数的猜想",
+          "value": "形式化明确了广义整数的去重规则和严格截点，使计数渐近式能否确定普通素数列成为可证明或否证的命题。"
+        }
+      }
+    }
+  }
 }
